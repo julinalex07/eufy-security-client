@@ -16,6 +16,7 @@
     "watch:ts": "tsc -p tsconfig.build.json --watch",
     "watch": "npm run watch:ts",
     "lint": "eslint --ext .ts src",
+    "prepare": "npm run build",
     "prepublishOnly": "tsc -p tsconfig.build.json && npm run copy-proto-build"
   },
   "license": "MIT",
@@ -41,6 +42,7 @@
   },
   "dependencies": {
     "@cospired/i18n-iso-languages": "^4.2.0",
+    "copyfiles": "^2.4.1",
     "crypto-js": "^4.2.0",
     "date-and-time": "^4.1.1",
     "fs-extra": "^11.2.0",
@@ -68,7 +70,7 @@
     "@typescript-eslint/eslint-plugin": "^7.5.0",
     "@typescript-eslint/parser": "^7.5.0",
     "eslint": "^8.57.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.9.3"
   },
   "bugs": {
     "url": "https://github.com/bropat/eufy-security-client/issues"
