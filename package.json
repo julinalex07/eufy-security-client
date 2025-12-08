@@ -9,15 +9,15 @@
   "homepage": "https://github.com/bropat/eufy-security-client",
   "main": "build/index.js",
   "scripts": {
-    "build:ts": "tsc -p tsconfig.build.json && npm run copy-proto-build",
+    "build:ts": "node ./node_modules/typescript/bin/tsc -p tsconfig.build.json && npm run copy-proto-build",
     "copy-proto-build": "npx copyfiles -u 1 \"src/**/*.proto\" \"src/**/*.crt\" build",
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "npm run build:ts",
-    "watch:ts": "tsc -p tsconfig.build.json --watch",
+    "watch:ts": "./node_modules/typescript/bin/tsc -p tsconfig.build.json --watch",
     "watch": "npm run watch:ts",
     "lint": "eslint --ext .ts src",
     "prepare": "npm run build",
-    "prepublishOnly": "tsc -p tsconfig.build.json && npm run copy-proto-build"
+    "prepublishOnly": "./node_modules/typescript/bin/tsc -p tsconfig.build.json && npm run copy-proto-build"
   },
   "license": "MIT",
   "keywords": [
@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@types/crypto-js": "^4.2.2",
-    "@types/node": "^20.16.10",
+    "@types/node": "^18.19.130",
     "@types/node-rsa": "^1.1.4",
     "@types/node-schedule": "^2.1.7",
     "@types/qs": "^6.9.16",

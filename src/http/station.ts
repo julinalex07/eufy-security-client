@@ -1,6 +1,7 @@
 import { TypedEmitter } from "tiny-typed-emitter";
 import { Readable } from "stream";
-import date from "date-and-time";
+const date = require("date-and-time");
+//import * as date from "date-and-time";
 
 import { HTTPApi } from "./api";
 import { AlarmMode, AlarmTone, NotificationSwitchMode, DeviceType, FloodlightMotionTriggeredDistance, GuardMode, NotificationType, ParamType, PowerSource, PropertyName, StationProperties, TimeFormat, CommandName, StationCommands, StationGuardModeKeyPadProperty, StationCurrentModeKeyPadProperty, StationAutoEndAlarmProperty, StationSwitchModeWithAccessCodeProperty, StationTurnOffAlarmWithButtonProperty, PublicKeyType, MotionDetectionMode, VideoTypeStoreToNAS, HB3DetectionTypes, WalllightNotificationType, DailyLightingType, MotionActivationMode, BaseStationProperties, LightingActiveMode, SourceType, T8170DetectionTypes, IndoorS350NotificationTypes, SoloCameraDetectionTypes, MotionDetectionRangeType, ViewModeType, FloodlightT8425NotificationTypes, PresetPositionType, SmartLockNotification, IndoorS350DetectionTypes } from "./types";
@@ -358,7 +359,7 @@ export class Station extends TypedEmitter<StationEvents> {
                 return value !== undefined ? value : (stringProperty.default !== undefined ? stringProperty.default : "");
             } else if (property.type === "object") {
                 const objectProperty = property as PropertyMetadataObject;
-                return value !== undefined ? value : (objectProperty.default !== undefined ? objectProperty.default : undefined);
+                return (value !== undefined ? value : (objectProperty.default !== undefined ? objectProperty.default : undefined)) as PropertyValue;            
             }
         } catch (err) {
             const error = ensureError(err);
